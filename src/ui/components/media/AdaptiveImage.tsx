@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type ImgHTMLAttributes } from 'react';
+import { useGameStore } from '../../../store/useGameStore';
 import {
   LOW_RES_TIMEOUT_MS,
+  enqueueQuietHighResUpgrade,
+  isHighResLoaded,
   markHighResLoaded,
   resolveInitialImageSrc,
   subscribeLowResMode,
@@ -13,11 +16,14 @@ export interface AdaptiveImageProps extends Omit<ImgHTMLAttributes<HTMLImageElem
 }
 
 /**
- * Drop-in `<img>` that tries full-res PNG first, and automatically falls back
- * to its lightweight `assets_low/.../*.webp` copy if it hasn't finished loading
- * within 10 seconds (switching all other unloaded images as well).
+ * Drop-in `<img>` that tries full-res PNG first, automatically falls back
+ * to its lightweight `assets_low/.../*.webp` copy after 10 seconds if still
+ * unloaded, then quietly preloads the full-res PNG in the background (when
+ * bandwidth is abundant) and upgrades seamlessly on the next transition.
  */
 export function AdaptiveImage({ src, onLoad, onError, ...rest }: AdaptiveImageProps) {
+  const screen = useGameStore((s) => s.screen);
+  const currentNodeId = useGameStore((s) => s.currentNodeId);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [activeSrc, setActiveSrc] = useState(() => resolveInitialImageSrc(src));
   const triedLowResRef = useRef(false);
@@ -26,7 +32,18 @@ export function AdaptiveImage({ src, onLoad, onError, ...rest }: AdaptiveImagePr
     const initial = resolveInitialImageSrc(src);
     triedLowResRef.current = initial !== src;
     setActiveSrc(initial);
+    if (initial !== src) {
+      enqueueQuietHighResUpgrade(src);
+    }
   }, [src]);
+
+  // Upgrade seamlessly on screen / node transitions once the high-res bitmap is decoded
+  useEffect(() => {
+    if (activeSrc !== src && isHighResLoaded(src)) {
+      triedLowResRef.current = false;
+      setActiveSrc(src);
+    }
+  }, [screen, currentNodeId, src, activeSrc]);
 
   useEffect(() => {
     const lowSrc = toLowResUrl(src);
@@ -42,6 +59,7 @@ export function AdaptiveImage({ src, onLoad, onError, ...rest }: AdaptiveImagePr
       if (triedLowResRef.current) return;
       triedLowResRef.current = true;
       setActiveSrc(lowSrc);
+      enqueueQuietHighResUpgrade(src);
     };
 
     const unsubscribe = subscribeLowResMode(switchToLow);
@@ -77,6 +95,7 @@ export function AdaptiveImage({ src, onLoad, onError, ...rest }: AdaptiveImagePr
         if (lowSrc && activeSrc === src && !triedLowResRef.current) {
           triedLowResRef.current = true;
           setActiveSrc(lowSrc);
+          enqueueQuietHighResUpgrade(src);
           return;
         }
         onError?.(e);
