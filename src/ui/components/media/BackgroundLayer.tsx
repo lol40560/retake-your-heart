@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BACKGROUND_ASSETS, type BackgroundId } from '../../../data/assets';
+import { AdaptiveImage } from './AdaptiveImage';
 import { failedImageCache } from './failedImageCache';
 
 export interface BackgroundLayerProps {
@@ -20,7 +21,7 @@ export function BackgroundLayer({ id }: BackgroundLayerProps) {
   return (
     <div className="vn-bg-layer" data-bg-id={id}>
       {!failed ? (
-        <img
+        <AdaptiveImage
           key={meta.path}
           src={meta.path}
           alt={meta.label}

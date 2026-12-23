@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CG_ASSETS, type CgId } from '../../../data/assets';
+import { AdaptiveImage } from './AdaptiveImage';
 import { failedImageCache } from './failedImageCache';
 
 export interface CgLayerProps {
@@ -20,7 +21,7 @@ export function CgLayer({ id }: CgLayerProps) {
   return (
     <div className="vn-cg-stage" data-cg-id={id}>
       {!failed ? (
-        <img
+        <AdaptiveImage
           key={meta.path}
           src={meta.path}
           alt={meta.title}

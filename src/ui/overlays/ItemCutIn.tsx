@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { PROP_ASSETS, type PropKey } from '../../data/assets';
 import { useGameStore } from '../../store/useGameStore';
+import { AdaptiveImage } from '../components/media/AdaptiveImage';
 
 type CutInMode = 'table' | 'spotlight';
 
@@ -41,7 +42,7 @@ export function ItemCutIn() {
         className={`item-cutin is-table ${isExiting ? 'is-exiting' : ''}`}
         aria-hidden="true"
       >
-        <img src={PROP_ASSETS[renderedProp]} alt="" className="item-cutin-img" />
+        <AdaptiveImage src={PROP_ASSETS[renderedProp]} alt="" className="item-cutin-img" />
       </div>
     );
   }
@@ -53,7 +54,7 @@ export function ItemCutIn() {
       aria-hidden="true"
     >
       <div className="item-cutin-glow">
-        <img src={PROP_ASSETS[renderedProp]} alt="" className="item-cutin-img" />
+        <AdaptiveImage src={PROP_ASSETS[renderedProp]} alt="" className="item-cutin-img" />
       </div>
     </div>
   );

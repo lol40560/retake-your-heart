@@ -7,6 +7,7 @@ import { STORY_NODE_MAP } from '../../data/script';
 import { getUi, localizeEnding } from '../../i18n';
 import { useGameStore } from '../../store/useGameStore';
 import { generateEndingStoryBlob, triggerBlobDownload } from '../../utils/generateEndingCard';
+import { AdaptiveImage } from '../components/media/AdaptiveImage';
 
 export function EndingOverlay() {
   const endingId = useGameStore((s) => s.activeEndingId);
@@ -132,7 +133,7 @@ export function EndingOverlay() {
       aria-modal="true"
       aria-label={meta.title}
     >
-      <img src={backdropSrc} alt="" aria-hidden="true" className="ending-bg-img" />
+      <AdaptiveImage src={backdropSrc} alt="" aria-hidden="true" className="ending-bg-img" />
       <div className="ending-bg-scrim" aria-hidden="true" />
 
       <div className={`ending-card ${isBadRetreat ? 'is-bad' : ''}`}>

@@ -1943,3 +1943,28 @@ html[data-lang='en'] .tactical-note-body {
 .scene-transition-overlay.is-hold .scene-transition-prompt {
   animation: scenePromptPulse 2s ease-in-out 450ms infinite;
 }
+
+/* ==================== PHONE-ONLY LANDSCAPE HUD READABILITY ==================== */
+@media (pointer: coarse) and (max-height: 520px) {
+  .aff-card-inner {
+    width: 14.5cqw;
+    height: 5cqh;
+  }
+
+  .aff-label {
+    font-size: 1.15cqw;
+  }
+
+  .aff-value {
+    font-size: 1.4cqw;
+  }
+
+  .aff-menu-btn {
+    font-size: 1.2cqw;
+    height: 5cqh;
+  }
+
+  .aff-meta-pill {
+    font-size: 1.05cqw;
+  }
+}

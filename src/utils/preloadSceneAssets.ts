@@ -1,6 +1,7 @@
 import { BACKGROUND_ASSETS, CG_ASSETS, PROP_ASSETS, SPRITE_ASSETS } from '../data/assets';
 import { STORY_NODE_MAP } from '../data/script';
 import { NODE_CUTIN_MAP } from '../store/useGameStore';
+import { resolveInitialImageSrc } from './lowResFallback';
 
 const MAX_VISITED_NODES = 14;
 const MAX_CACHED_IMAGES = 24;
@@ -9,19 +10,20 @@ const preloadedUrls = new Set<string>();
 const warmImageCache: Array<{ key: string; img: HTMLImageElement }> = [];
 
 function warmImage(url: string) {
-  if (!url || preloadedUrls.has(url)) return;
-  preloadedUrls.add(url);
+  const targetUrl = resolveInitialImageSrc(url);
+  if (!targetUrl || preloadedUrls.has(targetUrl)) return;
+  preloadedUrls.add(targetUrl);
 
   const img = new Image();
   img.decoding = 'async';
-  img.src = url;
+  img.src = targetUrl;
   if (typeof img.decode === 'function') {
     img.decode().catch(() => {
       // ignore decode failures for off-screen prefetch
     });
   }
 
-  warmImageCache.push({ key: url, img });
+  warmImageCache.push({ key: targetUrl, img });
   if (warmImageCache.length > MAX_CACHED_IMAGES) {
     const evicted = warmImageCache.shift();
     if (evicted) {

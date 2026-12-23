@@ -456,3 +456,19 @@ html[data-lang='en'] .lg-menu-item {
   font-size: 1.52cqw;
   letter-spacing: 0.1em;
 }
+
+/* Phone-only landscape touch & readability tuning */
+@media (pointer: coarse) and (max-height: 520px) {
+  .lg-menu-item {
+    font-size: 2.1cqw;
+    padding: 0.95cqh 1.6cqw;
+  }
+
+  .lg-lang-switch {
+    font-size: 1.25cqw;
+  }
+
+  .lg-creator-bar {
+    font-size: 1.15cqw;
+  }
+}

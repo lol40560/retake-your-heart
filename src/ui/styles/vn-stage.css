@@ -852,3 +852,84 @@ html[data-lang='en'] .aff-label {
 html[data-lang='en'] .aff-menu-btn {
   letter-spacing: 0.08em;
 }
+
+/* ==================== PHONE-ONLY LANDSCAPE READABILITY ==================== */
+@media (pointer: coarse) and (max-height: 520px) {
+  .vn-dialogue-box {
+    height: 33cqh;
+    padding: 1.8cqh 4.2cqw 1cqh;
+  }
+
+  .vn-nameplate-tab {
+    font-size: 1.85cqw;
+    padding: 0.7cqh 2cqw;
+  }
+
+  .vn-text {
+    font-size: 1.92cqw;
+    line-height: 1.54;
+  }
+
+  .vn-text.is-long-text {
+    font-size: 1.65cqw;
+    line-height: 1.44;
+  }
+
+  html[data-lang='en'] .vn-text {
+    font-size: 1.95cqw;
+    line-height: 1.38;
+  }
+
+  html[data-lang='en'] .vn-text.is-long-text {
+    font-size: 1.68cqw;
+    line-height: 1.32;
+  }
+
+  html[data-lang='en'] .vn-text.is-very-long-text {
+    font-size: 1.48cqw;
+    line-height: 1.28;
+  }
+
+  .vn-quick-menu {
+    gap: 1.45cqw;
+    padding-top: 0.7cqh;
+    opacity: 0.88;
+  }
+
+  .vn-quick-btn {
+    font-size: 1.28cqw;
+    padding: 0.45cqh 0.45cqw;
+  }
+
+  .vn-choices-overlay {
+    width: 66cqw;
+    gap: 1.8cqh;
+    margin-bottom: 19cqh;
+  }
+
+  .vn-choice-pill {
+    font-size: 1.65cqw;
+    min-height: 8.4cqh;
+    padding: 1.2cqh 2.6cqw;
+  }
+
+  .vn-scene-ribbon {
+    font-size: 1.3cqw;
+  }
+
+  .vn-tip-card {
+    width: 64cqw;
+  }
+
+  .vn-tip-title {
+    font-size: 2.1cqw;
+  }
+
+  .vn-tip-section p {
+    font-size: 1.42cqw;
+  }
+
+  .vn-tip-close-btn {
+    font-size: 1.28cqw;
+  }
+}

@@ -4,6 +4,7 @@ import { assetUrl } from '../data/assets';
 import { CREATOR } from '../data/creator';
 import { getUi } from '../i18n';
 import { useGameStore } from '../store/useGameStore';
+import { AdaptiveImage } from './components/media/AdaptiveImage';
 import { useParallax } from './hooks/useParallax';
 
 const TITLE_BG_PATH = assetUrl('assets/bg/bg_festival_avenue.png');
@@ -77,24 +78,24 @@ export function LandingPage() {
 
   return (
     <main ref={shellRef} className="lg-shell">
-      <img
+      <AdaptiveImage
         src={TITLE_BG_PATH}
         alt={ui.subtitle}
         className="lg-bg-layer"
       />
 
       <div className="lg-cast-layer lg-cast-back" aria-hidden="true">
-        <img src={TITLE_CAST.yunong} alt="" className="lg-char lg-char-yunong" />
-        <img src={TITLE_CAST.meiling} alt="" className="lg-char lg-char-meiling" />
+        <AdaptiveImage src={TITLE_CAST.yunong} alt="" className="lg-char lg-char-yunong" />
+        <AdaptiveImage src={TITLE_CAST.meiling} alt="" className="lg-char lg-char-meiling" />
       </div>
 
       <div className="lg-cast-layer lg-cast-mid" aria-hidden="true">
-        <img src={TITLE_CAST.xueliang} alt="" className="lg-char lg-char-xueliang" />
-        <img src={TITLE_CAST.runzhi} alt="" className="lg-char lg-char-runzhi" />
+        <AdaptiveImage src={TITLE_CAST.xueliang} alt="" className="lg-char lg-char-xueliang" />
+        <AdaptiveImage src={TITLE_CAST.runzhi} alt="" className="lg-char lg-char-runzhi" />
       </div>
 
       <div className="lg-cast-layer lg-cast-front" aria-hidden="true">
-        <img src={TITLE_CAST.jieshi} alt="" className="lg-char lg-char-jieshi" />
+        <AdaptiveImage src={TITLE_CAST.jieshi} alt="" className="lg-char lg-char-jieshi" />
       </div>
 
       <div className="lg-scrim-title" aria-hidden="true" />

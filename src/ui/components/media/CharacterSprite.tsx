@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { CHARACTERS, SPRITE_ASSETS } from '../../../data/assets';
 import type { SpritePlacement } from '../../../types/game';
+import { AdaptiveImage } from './AdaptiveImage';
 import { failedImageCache } from './failedImageCache';
 
 export interface CharacterSpriteProps {
@@ -46,7 +47,7 @@ export function CharacterSprite({ placement, focusState, popSeq = 0 }: Character
     >
       <div className={`vn-portrait-motion ${popping ? 'is-popping' : ''}`}>
         {!failed ? (
-          <img
+          <AdaptiveImage
             key={meta.path}
             src={meta.path}
             alt={`${charMeta.name} - ${meta.label}`}

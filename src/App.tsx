@@ -1,13 +1,27 @@
 import { useEffect } from 'react';
+import { BACKGROUND_ASSETS, CG_ASSETS, assetUrl } from './data/assets';
 import { STORY_NODE_MAP } from './data/script';
 import { useGameStore } from './store/useGameStore';
 import { LandingPage } from './ui/LandingPage';
 import { VnStage } from './ui/VnStage';
 import { SystemModals } from './ui/overlays/SystemModals';
+import { toLowResUrl } from './utils/lowResFallback';
+
+const TITLE_AMBIENT_PATH = assetUrl('assets/bg/bg_festival_avenue.png');
 
 export default function App() {
   const screen = useGameStore((s) => s.screen);
   const locale = useGameStore((s) => s.locale);
+  const activeBg = useGameStore((s) => s.activeBg);
+  const activeCg = useGameStore((s) => s.activeCg);
+
+  const rawAmbientSrc =
+    screen === 'title'
+      ? TITLE_AMBIENT_PATH
+      : activeCg
+      ? CG_ASSETS[activeCg].path
+      : BACKGROUND_ASSETS[activeBg].path;
+  const ambientSrc = toLowResUrl(rawAmbientSrc) ?? rawAmbientSrc;
 
   useEffect(() => {
     const isDevOrPreview =
@@ -35,6 +49,11 @@ export default function App() {
 
   return (
     <div className="vn-viewport-outer">
+      <div
+        className="vn-ambient-backdrop"
+        style={{ backgroundImage: `url(${ambientSrc})` }}
+        aria-hidden="true"
+      />
       <div className="vn-canvas">
         {screen === 'title' ? <LandingPage /> : <VnStage />}
         <SystemModals />
