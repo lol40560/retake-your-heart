@@ -1,0 +1,363 @@
+:root {
+  /* ======================== MIN GUO MINIMALIST PALETTE ======================== */
+  --ink-deep: #151312;
+  --ink-base: #1b1918;
+  --ink-elevated: #24211f;
+  --ink-glass: rgba(22, 20, 19, 0.88);
+  --ink-glass-strong: rgba(22, 20, 19, 0.94);
+
+  --paper-ivory: #f3ece0;
+  --paper-warm: #eae0ce;
+  --paper-ink: #221f1d;
+  --paper-muted: #5c544b;
+
+  --mg-indigo: #2c4364;
+  --mg-indigo-hover: #38537a;
+  --mg-vermilion: #a8322b;
+  --mg-vermilion-hover: #be3b33;
+  --mg-bronze: #a68a56;
+  --mg-bronze-line: rgba(166, 138, 86, 0.42);
+  --mg-bronze-line-soft: rgba(166, 138, 86, 0.24);
+  --mg-celadon: #366b5b;
+
+  /* 戀愛反差色：僅限好感度翻牌背面與「優勢在我」濾鏡使用 */
+  --romance-begonia: #d96b78;
+  --romance-begonia-soft: rgba(217, 107, 120, 0.2);
+
+  /* ======================== CHARACTER ACCENT TOKENS ======================== */
+  --char-jieshi: #3f5d88;
+  --char-xueliang: #366b5b;
+  --char-meiling: #b08a54;
+  --char-runzhi: #a34146;
+  --char-yunong: #495475;
+
+  /* ======================== SEMANTIC TOKENS ======================== */
+  --sakura-surface-canvas: var(--ink-base);
+  --sakura-surface-primary: var(--ink-base);
+  --sakura-surface-elevated: var(--ink-elevated);
+  --sakura-surface-paper: var(--paper-ivory);
+  --sakura-surface-hud: var(--ink-glass);
+  --sakura-surface-hud-sub: rgba(36, 33, 31, 0.88);
+  --sakura-surface-scrim: rgba(16, 14, 13, 0.72);
+
+  --sakura-text-primary: var(--paper-ivory);
+  --sakura-text-secondary: #c7beb2;
+  --sakura-text-muted: #968d82;
+  --sakura-text-on-accent: var(--paper-ivory);
+
+  --sakura-border-subtle: rgba(243, 236, 224, 0.14);
+  --sakura-border-strong: var(--mg-bronze-line);
+  --sakura-focus-ring: var(--mg-bronze);
+
+  --sakura-status-success: #4a8c72;
+  --sakura-status-warning: #c28e48;
+  --sakura-status-danger: var(--mg-vermilion);
+  --sakura-status-info: #56739c;
+
+  /* ======================== TYPOGRAPHY ======================== */
+  --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --font-display: 'Noto Serif TC', 'Songti TC', Georgia, serif;
+  --font-hand: 'Kaiti TC', 'BiauKai', 'Noto Serif TC', serif;
+  --font-num: ui-monospace, 'SFMono-Regular', 'Noto Sans TC', monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ======================== GEOMETRY, MOTION & SAFE AREAS ======================== */
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --shadow-modal: 0 20px 56px rgba(0, 0, 0, 0.56);
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+html[data-lang='en'] {
+  --font-serif: 'Crimson Pro', 'Noto Serif TC', Georgia, serif;
+  --font-display: 'Crimson Pro', 'Noto Serif TC', Georgia, serif;
+  --font-hand: 'Crimson Pro', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0908;
+  color: var(--sakura-text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== GLOBAL 16:9 GALGAME VIEWPORT ==================== */
+.vn-viewport-outer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #0a0908;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.vn-canvas {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  container-type: size;
+  overflow: hidden;
+  background: var(--ink-base);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--sakura-focus-ring);
+  outline-offset: 2px;
+}
+
+.num-tabular {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared Minimalist Button Primitives */
+.sakura-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 1px;
+  border: 1px solid transparent;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.sakura-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.sakura-btn-sm {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.sakura-btn-md {
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+.sakura-btn-touch {
+  min-height: 46px;
+  padding: 10px 24px;
+  font-size: 15px;
+}
+
+.sakura-btn-primary {
+  background: rgba(166, 138, 86, 0.16);
+  color: #f6ebd4;
+  border-color: rgba(166, 138, 86, 0.68);
+}
+
+.sakura-btn-primary:hover:not(:disabled) {
+  background: rgba(166, 138, 86, 0.28);
+  border-color: #e2c487;
+  color: #fffaf0;
+}
+
+.sakura-btn-secondary {
+  background: rgba(27, 25, 24, 0.78);
+  color: var(--paper-ivory);
+  border-color: rgba(166, 138, 86, 0.4);
+}
+
+.sakura-btn-secondary:hover:not(:disabled) {
+  background: rgba(44, 40, 37, 0.9);
+  border-color: var(--mg-bronze);
+}
+
+.sakura-btn-paper {
+  background: var(--paper-ivory);
+  color: var(--paper-ink);
+  border-color: var(--mg-bronze);
+}
+
+.sakura-btn-paper:hover:not(:disabled) {
+  background: #ebe2d2;
+}
+
+.sakura-btn-ghost {
+  background: transparent;
+  color: var(--sakura-text-secondary);
+  border-color: rgba(243, 236, 224, 0.22);
+}
+
+.sakura-btn-ghost:hover:not(:disabled) {
+  background: rgba(243, 236, 224, 0.08);
+  color: var(--paper-ivory);
+  border-color: rgba(166, 138, 86, 0.5);
+}
+
+.sakura-btn-danger {
+  background: var(--mg-vermilion);
+  color: var(--paper-ivory);
+  border-color: rgba(243, 236, 224, 0.35);
+}
+
+.sakura-btn-danger:hover:not(:disabled) {
+  background: var(--mg-vermilion-hover);
+}
+
+/* Badges / Stamps */
+.sakura-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(243, 236, 224, 0.24);
+  background: rgba(243, 236, 224, 0.08);
+  color: var(--paper-ivory);
+}
+
+.sakura-stamp-sakura {
+  background: rgba(44, 67, 100, 0.45);
+  border-color: rgba(166, 138, 86, 0.45);
+  color: var(--paper-ivory);
+}
+
+.sakura-stamp-gold {
+  background: rgba(166, 138, 86, 0.16);
+  border-color: var(--mg-bronze);
+  color: #e6d7b8;
+}
+
+.sakura-stamp-sky {
+  background: rgba(44, 67, 100, 0.4);
+  border-color: rgba(98, 128, 168, 0.55);
+  color: #dce4f0;
+}
+
+.sakura-stamp-warn {
+  background: rgba(168, 50, 43, 0.26);
+  border-color: rgba(168, 50, 43, 0.8);
+  color: #f3d2cf;
+}
+
+.sakura-stamp-success {
+  background: rgba(54, 107, 91, 0.3);
+  border-color: rgba(74, 140, 114, 0.65);
+  color: #d6ebe2;
+}
+
+/* Minimal Square Tabs */
+.sakura-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: rgba(21, 19, 18, 0.72);
+  border: 1px solid var(--sakura-border-subtle);
+}
+
+.sakura-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sakura-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.sakura-tab:hover:not(.active) {
+  color: var(--paper-ivory);
+  background: rgba(243, 236, 224, 0.06);
+}
+
+.sakura-tab.active {
+  background: rgba(166, 138, 86, 0.18);
+  color: var(--paper-ivory);
+  border-color: rgba(166, 138, 86, 0.62);
+}
+
+.sakura-tab-count {
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  background: rgba(243, 236, 224, 0.14);
+}
+
+/* Confirm Dialog (16:9 scoped) */
+.sakura-confirm-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  place-items: center;
+  padding: 3cqh 3cqw;
+  background: rgba(16, 14, 13, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.sakura-confirm-card {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--ink-base);
+  color: var(--paper-ivory);
+  border: 1px solid var(--mg-bronze-line);
+  box-shadow: var(--shadow-modal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

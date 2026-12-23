@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+
+# OS & editor junk
+.DS_Store
+*.local
+*.log
+npm-debug.log*
+
+# Raw unorganized Muse backup folders (keep public/assets/)
+whampoa_muse_pack/
+whampoa-academy-*/
+archive/
+
+# Local social media promo screenshots
+promo_screenshots*/

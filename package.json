@@ -1,0 +1,29 @@
+{
+  "name": "whampoa-galgame",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《反攻你的心！黃埔學園戀愛物語》視覺小說網頁遊戲",
+  "scripts": {
+    "dev": "vite --port 5173 --host 127.0.0.1",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview --port 4173 --host 127.0.0.1",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/huninn": "^5.3.2",
+    "@fontsource/yomogi": "^5.3.2",
+    "@fontsource/zen-maru-gothic": "^5.3.2",
+    "lucide-react": "0.511.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zustand": "5.0.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.2",
+    "@types/react-dom": "19.1.2",
+    "@vitejs/plugin-react": "4.4.1",
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
+  }
+}

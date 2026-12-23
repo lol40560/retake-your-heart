@@ -1,0 +1,398 @@
+/* Landing Page — Classic 16:9 Full-Bleed Key Visual Title Screen */
+
+.lg-shell {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink-base);
+  color: var(--paper-ivory);
+  user-select: none;
+}
+
+.lg-key-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  will-change: transform;
+  transform-origin: center center;
+  transform:
+    perspective(1200px)
+    scale(1.06)
+    translate3d(calc(var(--px, 0) * -1.2cqw), calc(var(--py, 0) * -0.9cqh), 0)
+    rotateY(calc(var(--px, 0) * 0.9deg))
+    rotateX(calc(var(--py, 0) * -0.7deg));
+}
+
+/* Local soft vignettes behind logo, menu, and bottom-left credit only */
+.lg-scrim-title {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 52% 44% at 16% 18%,
+    rgba(16, 13, 12, 0.62) 0%,
+    rgba(16, 13, 12, 0.28) 54%,
+    transparent 100%
+  );
+}
+
+.lg-scrim-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 46% 62% at 91% 86%,
+    rgba(12, 10, 9, 0.92) 0%,
+    rgba(12, 10, 9, 0.64) 55%,
+    transparent 100%
+  );
+}
+
+.lg-scrim-credit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 42% 18% at 12% 98%,
+    rgba(12, 10, 9, 0.72) 0%,
+    transparent 100%
+  );
+}
+
+/* Top-left logo block */
+.lg-logo-group {
+  position: absolute;
+  top: 6cqh;
+  left: 4.5cqw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7cqh;
+  will-change: transform;
+  transform: translate3d(calc(var(--px, 0) * 0.3cqw), calc(var(--py, 0) * 0.2cqh), 0);
+}
+
+.lg-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1cqw;
+}
+
+.lg-title {
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 4.8cqw;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  color: var(--paper-ivory);
+  text-shadow:
+    0 2px 4px rgba(10, 8, 7, 0.92),
+    0 4px 18px rgba(10, 8, 7, 0.72);
+}
+
+.lg-seal {
+  flex-shrink: 0;
+  width: 2.35cqw;
+  height: 2.35cqw;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #c94138;
+  border-radius: 2px;
+  background: rgba(168, 50, 43, 0.86);
+  color: var(--paper-ivory);
+  font-family: var(--font-serif);
+  font-size: 0.86cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  writing-mode: vertical-rl;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.lg-subtitle-line {
+  font-family: var(--font-serif);
+  font-size: 1.9cqw;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #f3ece0;
+  text-shadow:
+    0 1px 4px rgba(10, 8, 7, 0.94),
+    0 3px 12px rgba(10, 8, 7, 0.76);
+  padding-left: 0.2cqw;
+}
+
+/* Bottom-right classic vertical text menu */
+.lg-menu {
+  position: absolute;
+  right: 4.5cqw;
+  bottom: 7.5cqh;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6cqh;
+  will-change: transform;
+  transform: translate3d(calc(var(--px, 0) * 0.3cqw), calc(var(--py, 0) * 0.2cqh), 0);
+}
+
+.lg-menu-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7cqw;
+  min-width: 17cqw;
+  padding: 0.85cqh 1.4cqw;
+  border: none;
+  border-right: 2px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(243, 236, 224, 0.95);
+  font-family: var(--font-serif);
+  font-size: 1.65cqw;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  text-shadow:
+    0 1px 4px rgba(10, 8, 7, 0.96),
+    0 2px 12px rgba(10, 8, 7, 0.82);
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, padding 140ms ease;
+}
+
+.lg-menu-arrow {
+  font-size: 1.15cqw;
+  color: var(--mg-bronze);
+  opacity: 0;
+  transform: translateX(-0.3cqw);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.lg-menu-item:hover,
+.lg-menu-item:focus-visible {
+  background: linear-gradient(90deg, transparent 0%, rgba(20, 18, 17, 0.8) 100%);
+  border-right-color: var(--mg-bronze);
+  color: #fffaf0;
+  padding-right: 1.8cqw;
+  outline: none;
+}
+
+.lg-menu-item:hover .lg-menu-arrow,
+.lg-menu-item:focus-visible .lg-menu-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Minimalist bottom-left doujin creator signature */
+.lg-creator-bar {
+  position: absolute;
+  left: 2.8cqw;
+  bottom: 2.6cqh;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55cqw;
+  font-family: var(--font-sans);
+  font-size: 0.9cqw;
+  letter-spacing: 0.06em;
+  color: var(--paper-ivory);
+  opacity: 0.65;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  transition: opacity 160ms ease;
+}
+
+.lg-creator-bar:hover {
+  opacity: 1;
+}
+
+.lg-creator-sep-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55cqw;
+}
+
+.lg-creator-dot {
+  opacity: 0.6;
+}
+
+.lg-creator-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.lg-creator-link:hover {
+  color: #f3dcaf;
+  border-bottom-color: rgba(166, 138, 86, 0.7);
+}
+
+/* 16:9 In-Canvas Confirm Dialog for Starting New Game */
+.lg-confirm-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(10, 8, 7, 0.76);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lgConfirmFade 160ms ease-out;
+}
+
+@keyframes lgConfirmFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lg-confirm-box {
+  width: 46cqw;
+  padding: 3.4cqh 3.2cqw 2.8cqh;
+  border-radius: 0;
+  background: rgba(20, 18, 17, 0.96);
+  border: 1px solid rgba(166, 138, 86, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 236, 224, 0.08),
+    inset 0 -1px 0 rgba(243, 236, 224, 0.08),
+    0 1.4cqh 3.8cqh rgba(0, 0, 0, 0.62);
+  color: var(--paper-ivory);
+  text-align: center;
+}
+
+.lg-confirm-title {
+  margin: 0 0 1.8cqh;
+  font-family: var(--font-serif);
+  font-size: 1.75cqw;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--paper-ivory);
+}
+
+.lg-confirm-progress {
+  margin: 0 0 1.1cqh;
+  font-family: var(--font-sans);
+  font-size: 1.02cqw;
+  line-height: 1.6;
+  color: #f0dfbe;
+}
+
+.lg-confirm-note {
+  margin: 0 0 2.6cqh;
+  font-family: var(--font-sans);
+  font-size: 0.88cqw;
+  line-height: 1.55;
+  color: rgba(243, 236, 224, 0.68);
+}
+
+.lg-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+}
+
+.lg-confirm-btn {
+  min-width: 11.5cqw;
+  padding: 1cqh 1.8cqw;
+  border-radius: 0;
+  font-family: var(--font-serif);
+  font-size: 1.04cqw;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.lg-confirm-btn.is-cancel {
+  background: rgba(166, 138, 86, 0.16);
+  border: 1px solid rgba(166, 138, 86, 0.65);
+  color: #f6ebd4;
+}
+
+.lg-confirm-btn.is-cancel:hover,
+.lg-confirm-btn.is-cancel:focus-visible {
+  background: rgba(166, 138, 86, 0.28);
+  border-color: #e2c487;
+  outline: none;
+}
+
+.lg-confirm-btn.is-danger {
+  background: transparent;
+  border: 1px solid rgba(168, 50, 43, 0.62);
+  color: #e8b0aa;
+}
+
+.lg-confirm-btn.is-danger:hover,
+.lg-confirm-btn.is-danger:focus-visible {
+  background: var(--mg-vermilion);
+  border-color: var(--mg-vermilion);
+  color: #fff6f4;
+  outline: none;
+}
+
+/* Minimalist top-right text-only language switcher (no flags or icons) */
+.lg-lang-switch {
+  position: absolute;
+  top: 3cqh;
+  right: 3cqw;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.9cqw;
+  letter-spacing: 0.06em;
+  color: rgba(243, 236, 224, 0.78);
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.96),
+    0 0 10px rgba(0, 0, 0, 0.72);
+}
+
+.lg-lang-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.lg-lang-btn:hover {
+  color: #fffaf0;
+}
+
+.lg-lang-btn.is-active {
+  color: #f3dcaf;
+  font-weight: 700;
+}
+
+.lg-lang-sep {
+  opacity: 0.45;
+}
+
+/* English title typography tuning */
+html[data-lang='en'] .lg-title {
+  font-size: 4.5cqw;
+  letter-spacing: 0.03em;
+}
+
+html[data-lang='en'] .lg-subtitle-line {
+  font-size: 1.55cqw;
+  letter-spacing: 0.14em;
+}
+
+html[data-lang='en'] .lg-menu-item {
+  font-size: 1.52cqw;
+  letter-spacing: 0.1em;
+}
