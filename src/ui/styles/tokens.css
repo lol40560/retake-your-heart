@@ -353,6 +353,42 @@ button {
   box-shadow: var(--shadow-modal);
 }
 
+/* Mobile portrait-only orientation hint (sits cleanly in lower dark letterbox) */
+.vn-rotate-hint {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  .vn-rotate-hint {
+    position: fixed;
+    left: 50%;
+    bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+    transform: translateX(-50%);
+    max-width: calc(100vw - 36px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 10px 7px;
+    border-bottom: 1px solid rgba(166, 138, 86, 0.42);
+    color: rgba(243, 236, 224, 0.86);
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-align: center;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .vn-rotate-glyph {
+    color: var(--mg-bronze);
+    font-size: 15px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

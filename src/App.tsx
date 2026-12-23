@@ -7,6 +7,7 @@ import { SystemModals } from './ui/overlays/SystemModals';
 
 export default function App() {
   const screen = useGameStore((s) => s.screen);
+  const locale = useGameStore((s) => s.locale);
 
   useEffect(() => {
     const isDevOrPreview =
@@ -38,6 +39,14 @@ export default function App() {
         {screen === 'title' ? <LandingPage /> : <VnStage />}
         <SystemModals />
       </div>
+      <aside className="vn-rotate-hint" aria-live="polite">
+        <span className="vn-rotate-glyph" aria-hidden="true">↻</span>
+        <span>
+          {locale === 'en'
+            ? 'Rotate your phone to landscape for the best 16:9 experience'
+            : '建議將手機橫放，以獲得最佳 16:9 全螢幕體驗'}
+        </span>
+      </aside>
     </div>
   );
 }
