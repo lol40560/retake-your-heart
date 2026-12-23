@@ -9,7 +9,7 @@
   user-select: none;
 }
 
-.lg-key-visual {
+.lg-bg-layer {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -22,16 +22,76 @@
   transform:
     perspective(1200px)
     scale(1.06)
-    translate3d(calc(var(--px, 0) * -1.2cqw), calc(var(--py, 0) * -0.9cqh), 0)
-    rotateY(calc(var(--px, 0) * 0.9deg))
-    rotateX(calc(var(--py, 0) * -0.7deg));
+    translate3d(calc(var(--px, 0) * -1.4cqw), calc(var(--py, 0) * -1cqh), 0);
+}
+
+.lg-cast-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.lg-cast-back {
+  z-index: 1;
+  transform: translate3d(calc(var(--px, 0) * 0.55cqw), calc(var(--py, 0) * 0.3cqh), 0);
+}
+
+.lg-cast-mid {
+  z-index: 2;
+  transform: translate3d(calc(var(--px, 0) * 0.95cqw), calc(var(--py, 0) * 0.45cqh), 0);
+}
+
+.lg-cast-front {
+  z-index: 3;
+  transform: translate3d(calc(var(--px, 0) * 1.45cqw), calc(var(--py, 0) * 0.6cqh), 0);
+}
+
+.lg-char {
+  position: absolute;
+  bottom: -1cqh;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: bottom center;
+  width: auto;
+  display: block;
+}
+
+.lg-char-xueliang {
+  left: 19%;
+  height: 86cqh;
+  filter: drop-shadow(0 0.8cqh 2cqh rgba(0, 0, 0, 0.36));
+}
+
+.lg-char-yunong {
+  left: 34%;
+  height: 82cqh;
+  filter: brightness(0.92) drop-shadow(0 0.8cqh 1.8cqh rgba(0, 0, 0, 0.38));
+}
+
+.lg-char-jieshi {
+  left: 50%;
+  height: 90cqh;
+  filter: drop-shadow(0 1cqh 2.4cqh rgba(0, 0, 0, 0.46));
+}
+
+.lg-char-meiling {
+  left: 66%;
+  height: 83cqh;
+  filter: brightness(0.94) drop-shadow(0 0.8cqh 1.8cqh rgba(0, 0, 0, 0.38));
+}
+
+.lg-char-runzhi {
+  left: 80%;
+  height: 85cqh;
+  filter: drop-shadow(0 0.8cqh 2cqh rgba(0, 0, 0, 0.36));
 }
 
 /* Local soft vignettes behind logo, menu, and bottom-left credit only */
 .lg-scrim-title {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 4;
   pointer-events: none;
   background: radial-gradient(
     ellipse 52% 44% at 16% 18%,
@@ -44,7 +104,7 @@
 .lg-scrim-menu {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 4;
   pointer-events: none;
   background: radial-gradient(
     ellipse 46% 62% at 91% 86%,
@@ -57,7 +117,7 @@
 .lg-scrim-credit {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 4;
   pointer-events: none;
   background: radial-gradient(
     ellipse 42% 18% at 12% 98%,
@@ -71,7 +131,7 @@
   position: absolute;
   top: 6cqh;
   left: 4.5cqw;
-  z-index: 2;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 0.7cqh;
@@ -135,7 +195,7 @@
   position: absolute;
   right: 4.5cqw;
   bottom: 7.5cqh;
-  z-index: 2;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -195,7 +255,7 @@
   position: absolute;
   left: 2.8cqw;
   bottom: 2.6cqh;
-  z-index: 3;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: 0.55cqw;
@@ -341,7 +401,7 @@
   position: absolute;
   top: 3cqh;
   right: 3cqw;
-  z-index: 4;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: 0.5cqw;
